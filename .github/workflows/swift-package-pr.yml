@@ -24,8 +24,8 @@ jobs:
           path: .shared
       - id: extract-matrix
         run: |
-          echo "macos-versions=$(.shared/scripts/create-matrix.sh macOS ${{ inputs.matrix-path }})" >> $GITHUB_OUTPUT
-          echo "linux-swift-versions=$(.shared/scripts/create-matrix.sh Linux ${{ inputs.matrix-path }})" >> $GITHUB_OUTPUT
+          echo "macos-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh macOS ${{ inputs.matrix-path }})" >> $GITHUB_OUTPUT
+          echo "linux-swift-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh Linux ${{ inputs.matrix-path }})" >> $GITHUB_OUTPUT
   test-macos:
     name: Test(macOS)
     needs: extract-matrix
