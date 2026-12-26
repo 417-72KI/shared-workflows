@@ -27,7 +27,7 @@ if [ "$mode" = "macos" ]; then
       }
   ]' "$matrix_file"
 elif [ "$mode" = "linux" ]; then
-  yq -o=json -I=0 '.linux_runner.swift_versions' "$matrix_file"
+  yq -o=json -I=0 '.linux_runner.swift_versions // []' "$matrix_file"
 else
   echo "Unsupported mode: $mode" >&2
   exit 1

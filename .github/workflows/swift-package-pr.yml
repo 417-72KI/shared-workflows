@@ -24,8 +24,8 @@ jobs:
           path: .shared
       - id: extract-matrix
         run: |
-          echo "macos-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh macOS ${{ inputs.matrix-path }})" >> $GITHUB_OUTPUT
-          echo "linux-swift-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh Linux ${{ inputs.matrix-path }})" >> $GITHUB_OUTPUT
+          echo "macos-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh -f "${{ inputs.matrix-path }}" macOS)" >> $GITHUB_OUTPUT
+          echo "linux-swift-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh -f "${{ inputs.matrix-path }}" Linux)" >> $GITHUB_OUTPUT
   test-macos:
     name: Test(macOS)
     needs: extract-matrix
@@ -108,6 +108,7 @@ jobs:
   test-linux:
     name: Test(Linux)
     needs: extract-matrix
+    if: ${{ needs.extract-matrix.outputs.linux-swift-versions != '' && needs.extract-matrix.outputs.linux-swift-versions != '[]' }}
     runs-on: ubuntu-latest
     container: swift:${{ matrix.swift }}
     strategy:
