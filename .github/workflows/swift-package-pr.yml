@@ -15,8 +15,8 @@ on:
 permissions:
   contents: read
 jobs:
-  extract-matrix:
-    name: Create matrix
+  prepare:
+    name: Prepare
     runs-on: ubuntu-latest
     outputs:
       macos-versions: ${{ steps.extract-matrix.outputs.macos-versions }}
@@ -40,10 +40,10 @@ jobs:
           echo "linux-swift-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh -f "${{ inputs.matrix-path }}" Linux)" >> $GITHUB_OUTPUT
   test-macos:
     name: Test(macOS)
-    needs: extract-matrix
+    needs: prepare
     strategy:
       matrix:
-        include: ${{ fromJson(needs.extract-matrix.outputs.macos-versions) }}
+        include: ${{ fromJson(needs.prepare.outputs.macos-versions) }}
       fail-fast: false
     runs-on: ${{ matrix.runner }}
     env:
@@ -119,13 +119,13 @@ jobs:
           retention-days: 30
   test-linux:
     name: Test(Linux)
-    needs: extract-matrix
-    if: ${{ needs.extract-matrix.outputs.linux-swift-versions != '' && needs.extract-matrix.outputs.linux-swift-versions != '[]' }}
+    needs: prepare
+    if: ${{ needs.prepare.outputs.linux-swift-versions != '' && needs.prepare.outputs.linux-swift-versions != '[]' }}
     runs-on: ubuntu-latest
     container: swift:${{ matrix.swift }}
     strategy:
       matrix:
-        swift: ${{ fromJson(needs.extract-matrix.outputs.linux-swift-versions) }}
+        swift: ${{ fromJson(needs.prepare.outputs.linux-swift-versions) }}
       fail-fast: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
