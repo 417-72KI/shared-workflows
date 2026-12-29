@@ -7,6 +7,11 @@ on:
         description: Path to the matrix YAML file
         required: false
         default: .github/matrix.yml
+      env:
+        type: string
+        description: Environment variables to set. Format should be `KEY=value` pairs separated by spaces.
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -23,7 +28,13 @@ jobs:
           repository: 417-72KI/shared-workflows
           ref: main
           path: .shared
-      - id: extract-matrix
+      - name: Set environment variables
+        run: |
+          for kv in ${{ inputs.env }}; do
+            echo "$kv" >> $GITHUB_ENV
+          done
+      - name: Extract matrix
+        id: extract-matrix
         run: |
           echo "macos-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh -f "${{ inputs.matrix-path }}" macOS)" >> $GITHUB_OUTPUT
           echo "linux-swift-versions=$(.shared/scripts/swift-package-pr/create-matrix.sh -f "${{ inputs.matrix-path }}" Linux)" >> $GITHUB_OUTPUT
