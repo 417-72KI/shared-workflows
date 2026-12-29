@@ -22,17 +22,17 @@ jobs:
       macos-versions: ${{ steps.extract-matrix.outputs.macos-versions }}
       linux-swift-versions: ${{ steps.extract-matrix.outputs.linux-swift-versions }}
     steps:
+      - name: Set environment variables
+        run: |
+          for kv in ${{ inputs.env }}; do
+            echo "$kv" >> $GITHUB_ENV
+          done
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: 417-72KI/shared-workflows
           ref: main
           path: .shared
-      - name: Set environment variables
-        run: |
-          for kv in ${{ inputs.env }}; do
-            echo "$kv" >> $GITHUB_ENV
-          done
       - name: Extract matrix
         id: extract-matrix
         run: |
@@ -49,6 +49,11 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
     steps:
+      - name: Set environment variables
+        run: |
+          for kv in ${{ inputs.env }}; do
+            echo "$kv" >> $GITHUB_ENV
+          done
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - id: create-destination-key
         name: Create destination key for cache
@@ -101,6 +106,11 @@ jobs:
     if: always() && !cancelled()
     runs-on: macos-latest
     steps:
+      - name: Set environment variables
+        run: |
+          for kv in ${{ inputs.env }}; do
+            echo "$kv" >> $GITHUB_ENV
+          done
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: test_output
@@ -128,6 +138,11 @@ jobs:
         swift: ${{ fromJson(needs.extract-matrix.outputs.linux-swift-versions) }}
       fail-fast: false
     steps:
+      - name: Set environment variables
+        run: |
+          for kv in ${{ inputs.env }}; do
+            echo "$kv" >> $GITHUB_ENV
+          done
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
@@ -163,6 +178,11 @@ jobs:
       issues: write
       statuses: write
     steps:
+      - name: Set environment variables
+        run: |
+          for kv in ${{ inputs.env }}; do
+            echo "$kv" >> $GITHUB_ENV
+          done
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         if: hashFiles('Dangerfile.swift') != ''
