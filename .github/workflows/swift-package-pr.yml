@@ -3,9 +3,10 @@ on:
   workflow_call:
     inputs:
       matrix-path:
-        required: true
         type: string
         description: Path to the matrix YAML file
+        required: false
+        default: .github/matrix.yml
 permissions:
   contents: read
 jobs:
